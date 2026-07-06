@@ -54,11 +54,7 @@ final class Plugin {
 	 * Laufzeit-Hooks registrieren.
 	 */
 	public function boot() {
-		load_plugin_textdomain(
-			'dsgvo-webfonts',
-			false,
-			dirname( plugin_basename( DWF_FILE ) ) . '/languages'
-		);
+		// Translations load automatically (WP 4.6+ just-in-time): WordPress.org language packs by slug + the bundled languages/kipphard-gdpr-webfonts-<locale>.mo.
 
 		// Front-End-Fixes immer registrieren; die Klasse prüft selbst die Einstellungen.
 		( new Fixes() )->hooks();

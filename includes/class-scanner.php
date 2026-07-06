@@ -38,19 +38,18 @@ class Scanner {
 					'timeout'     => 15,
 					'redirection' => 3,
 					'sslverify'   => true,
-					'user-agent'  => 'dsgvo-webfonts/' . DWF_VERSION,
+					'user-agent'  => 'kipphard-gdpr-webfonts/' . KIPPHARD_GDPR_WEBFONTS_VERSION,
 				)
 			);
 
 			if ( is_wp_error( $response ) ) {
-				// Fehler protokollieren, Scan aber fortsetzen.
-				error_log( 'DWF Scanner: Fehler beim Abrufen von ' . $url . ': ' . $response->get_error_message() );
+				// Skip unreachable URLs; scan continues with the rest.
 				continue;
 			}
 
 			$code = (int) wp_remote_retrieve_response_code( $response );
 			if ( 200 !== $code ) {
-				error_log( 'DWF Scanner: HTTP ' . $code . ' für ' . $url );
+				// Non-200 responses are skipped silently; scan continues.
 				continue;
 			}
 
@@ -72,7 +71,7 @@ class Scanner {
 							'label'    => $ext_host,
 							'category' => 'other',
 							'risk'     => 'medium',
-							'hint'     => __( 'Externe Anfrage prüfen und – falls personenbezogene Daten übertragen werden – lokal einbinden oder entfernen.', 'dsgvo-webfonts' ),
+							'hint'     => __( 'Check external request and – if personal data is being transmitted – embed locally or remove.', 'kipphard-gdpr-webfonts' ),
 							'count'    => 0,
 							'hosts'    => array(),
 							'samples'  => array(),
@@ -227,43 +226,14 @@ class Scanner {
 	}
 
 	/**
-	 * Standard-URL-Liste: Startseite + bis zu $limit-1 zuletzt veröffentlichte Seiten/Beiträge.
+	 * URL-Liste: Startseite + alle veröffentlichten Seiten/Beiträge dieser Website bis
+	 * $limit (eigener Host — SSRF-Schutz). Gleicher Umfang für alle Nutzer; das Limit
+	 * ist eine Performance-Schutzgrenze, keine Funktionsbeschränkung.
 	 *
 	 * @param int $limit Maximale Anzahl URLs (inkl. Startseite).
 	 * @return string[]
 	 */
-	public static function default_urls( $limit = 5 ) {
-		$urls = array( home_url( '/' ) );
-
-		$posts = get_posts(
-			array(
-				'post_type'   => array( 'page', 'post' ),
-				'post_status' => 'publish',
-				'numberposts' => $limit - 1,
-				'orderby'     => 'date',
-				'order'       => 'DESC',
-				'fields'      => 'ids',
-			)
-		);
-
-		foreach ( $posts as $post_id ) {
-			$permalink = get_permalink( $post_id );
-			if ( $permalink && ! in_array( $permalink, $urls, true ) ) {
-				$urls[] = $permalink;
-			}
-		}
-
-		return $urls;
-	}
-
-	/**
-	 * Vollständige URL-Liste: Startseite + alle veröffentlichten Seiten/Beiträge bis $limit.
-	 * Nur URLs des eigenen Hosts (SSRF-Schutz).
-	 *
-	 * @param int $limit Maximale Anzahl URLs (inkl. Startseite).
-	 * @return string[]
-	 */
-	public static function all_urls( $limit = 200 ) {
+	public static function urls( $limit = 200 ) {
 		$home_host = wp_parse_url( home_url(), PHP_URL_HOST );
 		$urls      = array( home_url( '/' ) );
 

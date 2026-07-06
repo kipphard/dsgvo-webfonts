@@ -1,97 +1,104 @@
-=== DSGVO Webfonts & externe Anfragen ===
+=== Kipphard GDPR Web Fonts ===
 Contributors: kipphard
-Tags: dsgvo, gdpr, google fonts, datenschutz, privacy
+Tags: gdpr, google fonts, privacy, webfonts, dsgvo
 Requires at least: 6.4
-Tested up to: 6.7
-Stable tag: 0.1.0
+Tested up to: 7.0
 Requires PHP: 7.4
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Findet externe Anfragen (Google Fonts, YouTube, Analytics, Maps, Gravatar …), die Daten an Dritte übertragen, und hilft sie DSGVO-konform zu entfernen. Ehrlicher Scan – kein Cookie-Banner.
+Scans your rendered HTML for external requests (Google Fonts, Analytics, YouTube, Gravatar …) that transfer personal data, and provides GDPR fixes.
 
 == Description ==
 
-**DSGVO Webfonts & externe Anfragen** ist ein ehrliches Analyse-Werkzeug für WordPress-Websites. Es scannt das tatsächlich gerenderte HTML deiner Seiten und erkennt externe Anfragen, die personenbezogene Daten (IP-Adressen u. a.) an Drittanbieter übertragen – darunter Google Fonts, Google Analytics, YouTube-Embeds, Google Maps, Gravatar, reCAPTCHA, Facebook-Pixel, Hotjar und viele weitere.
+**Kipphard GDPR Web Fonts** is an honest audit tool for WordPress sites. It fetches the HTML your site actually delivers and detects external requests that transmit personal data — such as IP addresses — to third-party servers, including Google Fonts, Google Analytics, YouTube embeds, Google Maps, Gravatar, reCAPTCHA, Facebook Pixel, Hotjar, and common JavaScript CDNs.
 
-Das Plugin gibt dir einen klaren Überblick über DSGVO-relevante Datenschutzrisiken und liefert konkrete Handlungsempfehlungen. Außerdem kannst du häufige Probleme direkt über die Plugin-Einstellungen beheben.
+The plugin groups findings by risk level with clear, actionable recommendations. Several common issues can be fixed directly through the plugin settings without touching code.
 
-**Was dieses Plugin tut:**
+**What this plugin does:**
 
-* Scannt die Startseite sowie bis zu 4 zuletzt veröffentlichte Seiten und Beiträge (Free)
-* Erkennt 14 bekannte externe Dienste-Kategorien: Fonts, Analytics/Tracking, Video-Embeds, Karten, Avatare, CAPTCHAs, Social-Media-Pixel, CDN-Skripte u. v. m.
-* Klassifiziert jede Anfrage nach Risiko-Level (Hoch / Mittel / Niedrig) mit deutschen Handlungsempfehlungen
-* Bietet direkte Schnell-Maßnahmen: Google Fonts entfernen, WordPress-Emojis deaktivieren, Gravatar lokal ersetzen
-* Liefert Beispiel-URLs für jede erkannte externe Anfrage
+* Scans your whole site: the homepage plus all published pages and posts (capped at 200 URLs per run purely as a performance safeguard)
+* Detects 14 categories of known external services: fonts, analytics/tracking, video embeds, maps, avatars, CAPTCHAs, social-media pixels, CDN scripts, and more
+* Classifies every finding by risk level (High / Medium / Low) with a concrete recommendation
+* Shows example URLs for each detected external request
+* Free quick fixes: remove Google Fonts (strips external `<link>` tags and `@import` rules), disable WordPress emoji scripts (removes the `s.w.org` request), replace Gravatar with a local SVG placeholder
+* No tracking, no external requests from the plugin itself — everything runs locally on your server
 
-**Was dieses Plugin NICHT tut:**
+**What this plugin does NOT do:**
 
-Dieses Plugin ist *kein Cookie-Banner-Overlay* und behauptet *keine automatische DSGVO-Konformität*. Der Scan ist statisch – per JavaScript dynamisch nachgeladene Anfragen werden ggf. nicht erkannt. Das Plugin ersetzt keine Rechtsberatung.
+This plugin is *not a cookie-banner overlay* and does *not* claim automatic GDPR compliance. The scan is static: requests triggered dynamically by JavaScript after page load may not appear in the delivered HTML and will therefore not be detected. A complete privacy audit additionally requires browser developer tools or a specialised service.
 
-*This plugin is an honest GDPR audit tool for German-speaking WordPress sites. It scans your rendered HTML for external requests that may transfer personal data (IP addresses) to third parties, and provides actionable guidance.*
+This plugin does not replace legal advice. Use it to identify and reduce external requests; have a lawyer or data-protection officer review your specific situation.
 
-== Features (Free) ==
+**About the Google Fonts ruling:** On 20 January 2022 the Munich Regional Court I (LG München I, Az. 3 O 17493/20) ruled that embedding Google Fonts without visitor consent violates the GDPR because the visitor's IP address is transmitted to Google servers in the USA. This plugin helps you detect and remove such requests.
 
-* Scan der Startseite + bis zu 4 weiterer Seiten/Beiträge
-* Erkennung von 14 bekannten externen Dienst-Kategorien
-* Risiko-Priorisierung (Hoch / Mittel / Niedrig)
-* Deutsche Handlungsempfehlungen je Dienst
-* Schnell-Maßnahmen: Google Fonts entfernen, Emojis deaktivieren, Gravatar lokal ersetzen
-* SSRF-Schutz: nur eigene URLs werden gescannt
-* Keine externen Anfragen, kein Tracking durch das Plugin selbst
 
-== Pro ==
-
-Eine Pro-Version mit erweiterten Funktionen ist in Vorbereitung:
-
-* Google Fonts automatisch lokal hosten (Schriften bleiben erhalten)
-* YouTube (nocookie), Google Maps und Vimeo als Klick-zum-Laden-Platzhalter
-* Geplanter automatischer Re-Scan + E-Mail-Bericht
-* Scan aller veröffentlichten Seiten (bis zu 200 URLs)
-* Multisite-Unterstützung
-* PDF-Konformitätsbericht
-
-Mehr Informationen: https://products.kipphard.com/dsgvo-webfonts
+*Hinweis (DE): Dieses Plugin ist ein ehrliches Datenschutz-Analyse-Werkzeug für WordPress-Seiten. Es scannt das gerenderte HTML auf externe Anfragen (Google Fonts, Analytics, YouTube, Gravatar u. v. m.), die personenbezogene Daten an Dritte übertragen, und bietet direkte Schnell-Maßnahmen. Die Benutzeroberfläche ist auf Deutsch verfügbar.*
 
 == Installation ==
 
-1. Lade das Plugin-Verzeichnis `dsgvo-webfonts` in das `/wp-content/plugins/`-Verzeichnis hoch.
-2. Aktiviere das Plugin unter "Plugins" in der WordPress-Administration.
-3. Navigiere zu **DSGVO Webfonts → Dashboard** und klicke auf "Scan starten".
-4. Prüfe die Ergebnisse und aktiviere unter **DSGVO Webfonts → Einstellungen** die gewünschten Schnell-Maßnahmen.
+1. Upload the `kipphard-gdpr-webfonts` folder to `/wp-content/plugins/`, or install it from the Plugins screen in your WordPress admin.
+2. Activate the plugin through the "Plugins" menu in WordPress.
+3. Go to **GDPR Webfonts → Dashboard** and click "Start scan".
+4. Review the results, then go to **GDPR Webfonts → Settings** to enable the desired quick fixes.
 
 == Frequently Asked Questions ==
 
-= Macht dieses Plugin meine Website automatisch DSGVO-konform? =
+= Does this plugin make my site automatically GDPR-compliant? =
 
-Nein. Dieses Plugin ist ein Analyse-Werkzeug. Es zeigt dir, welche externen Anfragen von deiner Website ausgehen, und gibt Handlungsempfehlungen. Die eigentliche Umsetzung – Schriften lokal hosten, Einwilligungen einholen, Dienste ersetzen – musst du oder dein Entwicklungsteam selbst vornehmen. Lass dich im Zweifelsfall von einer Datenschutzfachkraft oder Anwältin/einem Anwalt beraten.
+No. This is an audit tool, not a compliance overlay. It shows you which external requests your site makes and provides recommendations, but the actual work — hosting fonts locally, obtaining consent, replacing services — has to be done by you or your development team. When in doubt, consult a data-protection professional or lawyer.
 
-= Wie viele Seiten werden gescannt? =
+= How many pages are scanned? =
 
-Die kostenlose Version scannt die Startseite sowie bis zu 4 zuletzt veröffentlichte Seiten und Beiträge. Die Pro-Version scannt alle veröffentlichten Seiten (bis zu 200 URLs).
+All of them: the scan covers your homepage plus every published page and post. Very large sites are capped at 200 URLs per run — a performance safeguard, not a feature limit.
 
-= Werden durch den Scan Daten an externe Server übertragen? =
+= Is any data sent to external servers during a scan? =
 
-Nein. Das Plugin ruft nur deine eigenen URLs intern per HTTP ab und analysiert das zurückgegebene HTML lokal. Es werden keine Daten an Dritte übertragen.
+No. The plugin fetches your own URLs internally over HTTP and analyses the returned HTML locally. No data is transferred to any third party.
 
-= Was bedeutet der Hinweis "per JavaScript dynamisch nachgeladene Anfragen werden ggf. nicht erkannt"? =
+= Why does the scan not detect all external requests? =
 
-Das Plugin analysiert das initial gerenderte HTML. Anfragen, die erst nach dem Laden der Seite durch JavaScript ausgelöst werden (z. B. beim Scrollen oder Klicken), sind im statischen HTML nicht sichtbar und werden daher nicht erkannt. Eine vollständige Prüfung erfordert zusätzlich Werkzeuge wie den Browser-Netzwerk-Tab oder spezialisierte Datenschutz-Audit-Dienste.
+The plugin analyses the HTML that your server delivers on initial load. Requests triggered later by JavaScript (for example on scroll or click) are not visible in the static HTML and are therefore not detected. For a complete picture, also check your browser's Network tab.
 
-= Der Scan schlägt fehl oder liefert keine Ergebnisse. Was kann ich tun? =
+= Why is Google Fonts classified as "High risk"? =
 
-Stelle sicher, dass deine Website von sich selbst erreichbar ist (kein "Demnächst verfügbar"-Modus, kein HTTP-Authentifizierungsschutz). Das Plugin ruft deine eigenen URLs intern per HTTP ab. Prüfe auch, ob die PHP-Extensions `dom` und `libxml` verfügbar sind.
+On 20 January 2022 the Munich Regional Court I (LG München I, Az. 3 O 17493/20) ruled that embedding Google Fonts without visitor consent violates the GDPR, because the visitor's IP address is transmitted to Google servers in the USA without a legal basis. This plugin flags that risk and lets you remove the external requests entirely.
 
-= Warum gilt Google Fonts als "Hohes Risiko"? =
+= The scan fails or returns no results. What can I do? =
 
-Das Landgericht München I hat am 20. Januar 2022 (Az. 3 O 17493/20) entschieden, dass die Einbindung von Google Fonts ohne Einwilligung der Besucher einen Verstoß gegen die DSGVO darstellt, da dabei die IP-Adresse an Google-Server in den USA übertragen wird. Das Plugin weist daher auf dieses Risiko hin.
+Make sure your site is reachable from itself — no "coming soon" mode, no HTTP authentication. The plugin fetches your own URLs internally over HTTP. Also verify that the PHP `dom` and `libxml` extensions are available on your server.
+
+== Screenshots ==
+
+1. The dashboard: overall risk badge, detected external services grouped by risk level, with example URLs and recommendations.
+2. The settings page: quick-fix toggles (remove Google Fonts, disable WordPress emojis, replace Gravatar locally).
 
 == Changelog ==
 
+= 0.4.0 =
+* Renamed to Kipphard GDPR Web Fonts. Full-site scanning is available to everyone (no page-count limit). All internal option/hook/action names now use a unique plugin-specific prefix. The free version contains no license-gated code; automatic scheduled scans are available as a separate Pro plugin.
+
+
+= 0.3.0 =
+* Shared Kipphard admin design system for a consistent, theme-safe look in the WordPress admin.
+
+= 0.2.0 =
+* English source baseline with a German (de_DE) translation.
+
 = 0.1.0 =
-* Erstveröffentlichung
-* Erkennung von 14 externen Dienst-Kategorien (Google Fonts, Analytics, YouTube, Maps, Gravatar, reCAPTCHA, Facebook, Hotjar, Font Awesome, JS-CDNs, WordPress-Emojis u. a.)
-* Risiko-Klassifikation (Hoch / Mittel / Niedrig) mit deutschen Handlungsempfehlungen
-* Schnell-Maßnahmen: Google Fonts entfernen, Emojis deaktivieren, Gravatar lokal ersetzen
-* SSRF-Schutz: nur URLs des eigenen Hosts werden gescannt
-* Keine externen Abhängigkeiten, kein Tracking
+* Initial release.
+* Detects 14 categories of external services: Google Fonts, Analytics/Tracking, YouTube, Maps, Gravatar, reCAPTCHA, Facebook Pixel, Hotjar, Font Awesome, JS CDNs, WordPress emojis, and more.
+* Risk classification (High / Medium / Low) with actionable recommendations per service.
+* Quick fixes: remove Google Fonts, disable WordPress emojis, replace Gravatar with a local SVG placeholder.
+* SSRF protection: only URLs on your own host are scanned.
+* No external dependencies, no tracking.
+
+== Upgrade Notice ==
+
+= 0.4.0 =
+Renamed to Kipphard GDPR Web Fonts; full-site scanning for everyone; unique prefixes.
+
+
+= 0.3.0 =
+Shared admin design system for a consistent look. No functional changes.

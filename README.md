@@ -1,42 +1,29 @@
-# DSGVO Webfonts & externe Anfragen
+# Kipphard GDPR Web Fonts — external-request privacy scanner
 
-Findet **externe Anfragen** auf deiner WordPress-Seite (Google Fonts, Google Analytics,
-YouTube, Maps, Gravatar, reCAPTCHA, Font Awesome, CDNs …), die personenbezogene Daten an
-Dritte übertragen — und hilft, sie DSGVO-konform zu entfernen oder lokal einzubinden.
-Ehrlicher Scan deines gerenderten HTML, **kein Cookie-Banner-Overlay**.
+Scans your rendered HTML for external requests that transfer personal data (Google Fonts, Analytics, YouTube, Gravatar, CDNs …), classifies them by risk, and fixes common issues with one click. Full-site scan, free.
 
-## ▶ Live-Demo (ohne Installation)
+## ▶ Live demo (no install)
 
-**[Demo in WordPress Playground öffnen](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/kipphard/dsgvo-webfonts/main/demo/blueprint.json)**
-— der Scan-Bericht mit erkannten externen Diensten, direkt im Browser.
+**[Open the demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/kipphard/kipphard-gdpr-webfonts/main/demo/blueprint.json)**
+— a full WordPress with the plugin installed and demo content seeded, running entirely in your browser.
 
-## Installation
+## Install
 
-Neueste [Release](https://github.com/kipphard/dsgvo-webfonts/releases)-Zip laden →
-WordPress-Admin → *Plugins → Installieren → Plugin hochladen → Aktivieren*. Danach unter
-dem Menüpunkt **DSGVO Webfonts** den Scan starten.
+Download the latest [release](https://github.com/kipphard/kipphard-gdpr-webfonts/releases) zip
+→ WordPress admin → *Plugins → Add New → Upload Plugin → Activate*.
 
-## Funktionen (kostenlos)
+## Features (free)
 
-- **Scan & Bericht:** prüft das ausgelieferte HTML auf externe Anfragen und gruppiert sie
-  nach Risiko (Hoch / Mittel / Niedrig) mit konkreten Handlungsempfehlungen
-- Erkennt u. a. Google Fonts, Analytics / GA4 / Tag Manager, Google Ads, YouTube, Vimeo,
-  Google Maps, Gravatar, reCAPTCHA, Meta Pixel, Hotjar, Font Awesome, JS-CDNs, WP-Emojis
-- **Schnell-Maßnahmen:** Google Fonts entfernen · WordPress-Emojis (s.w.org) deaktivieren ·
-  Gravatar durch lokalen Platzhalter ersetzen
-- Zweisprachig (Deutsch + Englisch)
+- Full-site scan: homepage plus all published pages and posts
+- Detects 14 categories of external services, risk-classified with recommendations
+- Quick fixes: remove Google Fonts, disable WP emojis, local Gravatar placeholder
+- Everything runs locally — the plugin itself makes no external requests
 
-## Pro (in Kürze)
+## Pro (coming soon)
 
-Google Fonts automatisch **lokal hosten** (Schriften bleiben erhalten) · YouTube/Maps/Vimeo
-als Klick-zum-Laden-Platzhalter · geplanter Re-Scan + E-Mail-Bericht · Multisite · PDF-Bericht →
-**[products.kipphard.com/dsgvo-webfonts](https://products.kipphard.com/dsgvo-webfonts)**
+Automatic scheduled scans with email reports →
+**[kipphard.com/products/dsgvo-webfonts](https://kipphard.com/products/dsgvo-webfonts)**
 
-## Hinweis
+## License
 
-Statischer Scan des ausgelieferten HTML — per JavaScript dynamisch nachgeladene Anfragen
-werden ggf. nicht erkannt. Das Plugin ersetzt **keine Rechtsberatung**.
-
-## Lizenz
-
-GPL-2.0-or-later. Entwickelt von [André Kipphard](https://kipphard.com).
+GPL-2.0-or-later. Built by [André Kipphard](https://kipphard.com).

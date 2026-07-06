@@ -18,22 +18,13 @@ class Helpers {
 	const CAP = 'manage_options';
 
 	/** Option-Key für die Plugin-Einstellungen. */
-	const OPT_SETTINGS = 'dwf_settings';
+	const OPT_SETTINGS = 'kipphard_gdpr_webfonts_settings';
 
 	/** Option-Key für den letzten Scan-Bericht. */
-	const OPT_LAST_REPORT = 'dwf_last_report';
+	const OPT_LAST_REPORT = 'kipphard_gdpr_webfonts_last_report';
 
 	/** Maximale Anzahl gescannter URLs in der Free-Version. */
 	const MAX_FREE_URLS = 5;
-
-	/**
-	 * Prüft ob die Pro-Lizenz aktiv ist.
-	 *
-	 * @return bool
-	 */
-	public static function is_pro() {
-		return (bool) apply_filters( 'dwf_is_pro', defined( 'DWF_PRO' ) && DWF_PRO );
-	}
 
 	/**
 	 * Sichert einen Admin-POST-Request ab: Berechtigung + Nonce. Bricht bei Fehler ab.
@@ -43,7 +34,7 @@ class Helpers {
 	 */
 	public static function guard_post( $action, $field = '_wpnonce' ) {
 		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'Keine Berechtigung.', 'dsgvo-webfonts' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'kipphard-gdpr-webfonts' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $action, $field );
 	}
@@ -101,102 +92,102 @@ class Helpers {
 	public static function known_services() {
 		return array(
 			'google_fonts'      => array(
-				'label'    => __( 'Google Fonts', 'dsgvo-webfonts' ),
+				'label'    => __( 'Google Fonts', 'kipphard-gdpr-webfonts' ),
 				'category' => 'fonts',
 				'risk'     => 'high',
 				'patterns' => array( 'fonts.googleapis.com', 'fonts.gstatic.com' ),
-				'hint'     => __( 'Schriften lokal hosten oder entfernen. (LG München I, Az. 3 O 17493/20)', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Host fonts locally or remove them. (LG München I, Az. 3 O 17493/20)', 'kipphard-gdpr-webfonts' ),
 			),
 			'google_analytics'  => array(
-				'label'    => __( 'Google Analytics / GA4', 'dsgvo-webfonts' ),
+				'label'    => __( 'Google Analytics / GA4', 'kipphard-gdpr-webfonts' ),
 				'category' => 'analytics',
 				'risk'     => 'high',
 				'patterns' => array( 'google-analytics.com', 'analytics.google.com', 'googletagmanager.com/gtag' ),
-				'hint'     => __( 'Erst nach Einwilligung laden oder cookielose Alternative (z. B. Matomo, Plausible)', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Load only after consent or use a cookie-free alternative (e.g. Matomo, Plausible)', 'kipphard-gdpr-webfonts' ),
 			),
 			'google_tag_manager' => array(
-				'label'    => __( 'Google Tag Manager', 'dsgvo-webfonts' ),
+				'label'    => __( 'Google Tag Manager', 'kipphard-gdpr-webfonts' ),
 				'category' => 'analytics',
 				'risk'     => 'high',
 				'patterns' => array( 'googletagmanager.com' ),
-				'hint'     => __( 'Erst nach Einwilligung laden', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Load only after consent', 'kipphard-gdpr-webfonts' ),
 			),
 			'google_ads'        => array(
-				'label'    => __( 'Google Ads / DoubleClick', 'dsgvo-webfonts' ),
+				'label'    => __( 'Google Ads / DoubleClick', 'kipphard-gdpr-webfonts' ),
 				'category' => 'analytics',
 				'risk'     => 'high',
 				'patterns' => array( 'googlesyndication.com', 'doubleclick.net', 'googleadservices.com' ),
-				'hint'     => __( 'Erst nach Einwilligung laden', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Load only after consent', 'kipphard-gdpr-webfonts' ),
 			),
 			'youtube'           => array(
-				'label'    => __( 'YouTube', 'dsgvo-webfonts' ),
+				'label'    => __( 'YouTube', 'kipphard-gdpr-webfonts' ),
 				'category' => 'embed',
 				'risk'     => 'high',
 				'patterns' => array( 'youtube.com/embed', 'youtu.be', 'i.ytimg.com', 'youtube.com' ),
-				'hint'     => __( 'youtube-nocookie.com nutzen oder Klick-zum-Laden-Platzhalter', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Use youtube-nocookie.com or a click-to-load placeholder', 'kipphard-gdpr-webfonts' ),
 			),
 			'vimeo'             => array(
-				'label'    => __( 'Vimeo', 'dsgvo-webfonts' ),
+				'label'    => __( 'Vimeo', 'kipphard-gdpr-webfonts' ),
 				'category' => 'embed',
 				'risk'     => 'medium',
 				'patterns' => array( 'player.vimeo.com', 'vimeo.com' ),
-				'hint'     => __( 'dnt=1 setzen oder Platzhalter', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Set dnt=1 or use a placeholder', 'kipphard-gdpr-webfonts' ),
 			),
 			'google_maps'       => array(
-				'label'    => __( 'Google Maps', 'dsgvo-webfonts' ),
+				'label'    => __( 'Google Maps', 'kipphard-gdpr-webfonts' ),
 				'category' => 'maps',
 				'risk'     => 'high',
 				'patterns' => array( 'maps.googleapis.com', 'maps.google.com', 'google.com/maps' ),
-				'hint'     => __( 'Statische Karte oder Platzhalter mit Einwilligung', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Static map or placeholder with consent', 'kipphard-gdpr-webfonts' ),
 			),
 			'gravatar'          => array(
-				'label'    => __( 'Gravatar', 'dsgvo-webfonts' ),
+				'label'    => __( 'Gravatar', 'kipphard-gdpr-webfonts' ),
 				'category' => 'avatar',
 				'risk'     => 'medium',
 				'patterns' => array( 'gravatar.com' ),
-				'hint'     => __( 'Lokale Standard-Avatare verwenden', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Use local default avatars', 'kipphard-gdpr-webfonts' ),
 			),
 			'recaptcha'         => array(
-				'label'    => __( 'Google reCAPTCHA', 'dsgvo-webfonts' ),
+				'label'    => __( 'Google reCAPTCHA', 'kipphard-gdpr-webfonts' ),
 				'category' => 'captcha',
 				'risk'     => 'high',
 				'patterns' => array( 'google.com/recaptcha', 'recaptcha.net', 'gstatic.com/recaptcha' ),
-				'hint'     => __( 'hCaptcha / Friendly Captcha oder erst nach Einwilligung', 'dsgvo-webfonts' ),
+				'hint'     => __( 'hCaptcha / Friendly Captcha or load only after consent', 'kipphard-gdpr-webfonts' ),
 			),
 			'facebook'          => array(
-				'label'    => __( 'Facebook / Meta Pixel', 'dsgvo-webfonts' ),
+				'label'    => __( 'Facebook / Meta Pixel', 'kipphard-gdpr-webfonts' ),
 				'category' => 'social',
 				'risk'     => 'high',
 				'patterns' => array( 'connect.facebook.net', 'facebook.com/tr' ),
-				'hint'     => __( 'Erst nach Einwilligung laden', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Load only after consent', 'kipphard-gdpr-webfonts' ),
 			),
 			'hotjar'            => array(
-				'label'    => __( 'Hotjar', 'dsgvo-webfonts' ),
+				'label'    => __( 'Hotjar', 'kipphard-gdpr-webfonts' ),
 				'category' => 'analytics',
 				'risk'     => 'high',
 				'patterns' => array( 'hotjar.com', 'hotjar.io' ),
-				'hint'     => __( 'Erst nach Einwilligung laden', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Load only after consent', 'kipphard-gdpr-webfonts' ),
 			),
 			'fontawesome'       => array(
-				'label'    => __( 'Font Awesome (Icon-CDN)', 'dsgvo-webfonts' ),
+				'label'    => __( 'Font Awesome (Icon CDN)', 'kipphard-gdpr-webfonts' ),
 				'category' => 'fonts',
 				'risk'     => 'medium',
 				'patterns' => array( 'use.fontawesome.com', 'kit.fontawesome.com' ),
-				'hint'     => __( 'Icons lokal hosten', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Host icons locally', 'kipphard-gdpr-webfonts' ),
 			),
 			'js_cdn'            => array(
-				'label'    => __( 'JavaScript-CDN (jQuery, cdnjs, jsDelivr, unpkg)', 'dsgvo-webfonts' ),
+				'label'    => __( 'JavaScript CDN (jQuery, cdnjs, jsDelivr, unpkg)', 'kipphard-gdpr-webfonts' ),
 				'category' => 'cdn',
 				'risk'     => 'medium',
 				'patterns' => array( 'code.jquery.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com' ),
-				'hint'     => __( 'Bibliotheken lokal ausliefern', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Serve libraries locally', 'kipphard-gdpr-webfonts' ),
 			),
 			'wp_emoji'          => array(
-				'label'    => __( 'WordPress-Emojis (s.w.org)', 'dsgvo-webfonts' ),
+				'label'    => __( 'WordPress Emojis (s.w.org)', 'kipphard-gdpr-webfonts' ),
 				'category' => 'cdn',
 				'risk'     => 'low',
 				'patterns' => array( 's.w.org/images/core/emoji' ),
-				'hint'     => __( 'WordPress-Emoji-Skript deaktivieren', 'dsgvo-webfonts' ),
+				'hint'     => __( 'Disable WordPress emoji script', 'kipphard-gdpr-webfonts' ),
 			),
 		);
 	}
@@ -243,9 +234,9 @@ class Helpers {
 	 */
 	public static function risk_label( $risk ) {
 		$labels = array(
-			'high'   => __( 'Hoch', 'dsgvo-webfonts' ),
-			'medium' => __( 'Mittel', 'dsgvo-webfonts' ),
-			'low'    => __( 'Niedrig', 'dsgvo-webfonts' ),
+			'high'   => __( 'High', 'kipphard-gdpr-webfonts' ),
+			'medium' => __( 'Medium', 'kipphard-gdpr-webfonts' ),
+			'low'    => __( 'Low', 'kipphard-gdpr-webfonts' ),
 		);
 		return isset( $labels[ $risk ] ) ? $labels[ $risk ] : $risk;
 	}
@@ -258,15 +249,15 @@ class Helpers {
 	 */
 	public static function category_label( $cat ) {
 		$labels = array(
-			'fonts'     => __( 'Schriften', 'dsgvo-webfonts' ),
-			'analytics' => __( 'Analyse / Tracking', 'dsgvo-webfonts' ),
-			'embed'     => __( 'Einbettung', 'dsgvo-webfonts' ),
-			'maps'      => __( 'Karten', 'dsgvo-webfonts' ),
-			'avatar'    => __( 'Avatar', 'dsgvo-webfonts' ),
-			'captcha'   => __( 'CAPTCHA', 'dsgvo-webfonts' ),
-			'social'    => __( 'Social Media', 'dsgvo-webfonts' ),
-			'cdn'       => __( 'CDN / Skripte', 'dsgvo-webfonts' ),
-			'other'     => __( 'Sonstiges', 'dsgvo-webfonts' ),
+			'fonts'     => __( 'Fonts', 'kipphard-gdpr-webfonts' ),
+			'analytics' => __( 'Analytics / Tracking', 'kipphard-gdpr-webfonts' ),
+			'embed'     => __( 'Embed', 'kipphard-gdpr-webfonts' ),
+			'maps'      => __( 'Maps', 'kipphard-gdpr-webfonts' ),
+			'avatar'    => __( 'Avatar', 'kipphard-gdpr-webfonts' ),
+			'captcha'   => __( 'CAPTCHA', 'kipphard-gdpr-webfonts' ),
+			'social'    => __( 'Social Media', 'kipphard-gdpr-webfonts' ),
+			'cdn'       => __( 'CDN / Scripts', 'kipphard-gdpr-webfonts' ),
+			'other'     => __( 'Other', 'kipphard-gdpr-webfonts' ),
 		);
 		return isset( $labels[ $cat ] ) ? $labels[ $cat ] : $cat;
 	}

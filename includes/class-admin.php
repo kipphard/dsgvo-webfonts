@@ -20,8 +20,8 @@ class Admin {
 	public function hooks() {
 		add_action( 'admin_menu', array( $this, 'register_menus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-		add_action( 'admin_post_dwf_run_scan', array( $this, 'handle_run_scan' ) );
-		add_action( 'admin_post_dwf_save_settings', array( $this, 'handle_save_settings' ) );
+		add_action( 'admin_post_kipphard_gdpr_webfonts_run_scan', array( $this, 'handle_run_scan' ) );
+		add_action( 'admin_post_kipphard_gdpr_webfonts_save_settings', array( $this, 'handle_save_settings' ) );
 	}
 
 	/**
@@ -29,30 +29,30 @@ class Admin {
 	 */
 	public function register_menus() {
 		add_menu_page(
-			__( 'DSGVO Webfonts', 'dsgvo-webfonts' ),
-			__( 'DSGVO Webfonts', 'dsgvo-webfonts' ),
+			__( 'GDPR Webfonts', 'kipphard-gdpr-webfonts' ),
+			__( 'GDPR Webfonts', 'kipphard-gdpr-webfonts' ),
 			Helpers::CAP,
-			DWF_SLUG,
+			KIPPHARD_GDPR_WEBFONTS_SLUG,
 			array( $this, 'render_dashboard' ),
 			'dashicons-shield',
 			80
 		);
 
 		add_submenu_page(
-			DWF_SLUG,
-			__( 'Dashboard', 'dsgvo-webfonts' ),
-			__( 'Dashboard', 'dsgvo-webfonts' ),
+			KIPPHARD_GDPR_WEBFONTS_SLUG,
+			__( 'Dashboard', 'kipphard-gdpr-webfonts' ),
+			__( 'Dashboard', 'kipphard-gdpr-webfonts' ),
 			Helpers::CAP,
-			DWF_SLUG,
+			KIPPHARD_GDPR_WEBFONTS_SLUG,
 			array( $this, 'render_dashboard' )
 		);
 
 		add_submenu_page(
-			DWF_SLUG,
-			__( 'Einstellungen', 'dsgvo-webfonts' ),
-			__( 'Einstellungen', 'dsgvo-webfonts' ),
+			KIPPHARD_GDPR_WEBFONTS_SLUG,
+			__( 'Settings', 'kipphard-gdpr-webfonts' ),
+			__( 'Settings', 'kipphard-gdpr-webfonts' ),
 			Helpers::CAP,
-			'dsgvo-webfonts-settings',
+			'kipphard-gdpr-webfonts-settings',
 			array( $this, 'render_settings' )
 		);
 	}
@@ -64,23 +64,26 @@ class Admin {
 	 */
 	public function enqueue_assets( $hook ) {
 		$plugin_hooks = array(
-			'toplevel_page_' . DWF_SLUG,
-			DWF_SLUG . '_page_dsgvo-webfonts-settings',
+			'toplevel_page_' . KIPPHARD_GDPR_WEBFONTS_SLUG,
+			KIPPHARD_GDPR_WEBFONTS_SLUG . '_page_kipphard-gdpr-webfonts-settings',
 		);
 		if ( ! in_array( $hook, $plugin_hooks, true ) ) {
 			return;
 		}
 		wp_enqueue_style(
 			'dwf-admin',
-			DWF_URL . 'assets/admin.css',
+			KIPPHARD_GDPR_WEBFONTS_URL . 'assets/admin.css',
 			array(),
-			DWF_VERSION
+			KIPPHARD_GDPR_WEBFONTS_VERSION
 		);
+		if ( is_readable( KIPPHARD_GDPR_WEBFONTS_DIR . 'shared/kip-admin.css' ) ) {
+			wp_enqueue_style( 'kip-admin', KIPPHARD_GDPR_WEBFONTS_URL . 'shared/kip-admin.css', array(), KIPPHARD_GDPR_WEBFONTS_VERSION );
+		}
 		wp_enqueue_script(
 			'dwf-admin',
-			DWF_URL . 'assets/admin.js',
+			KIPPHARD_GDPR_WEBFONTS_URL . 'assets/admin.js',
 			array(),
-			DWF_VERSION,
+			KIPPHARD_GDPR_WEBFONTS_VERSION,
 			true
 		);
 	}
@@ -90,20 +93,20 @@ class Admin {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Verarbeitet die "Scan starten"-Formularübermittlung.
-	 * Pro scannt alle Seiten, Free scannt die Standard-Auswahl.
+	 * Verarbeitet die "Scan starten"-Formularübermittlung. Scannt die gesamte
+	 * Website (Startseite + alle veröffentlichten Seiten/Beiträge, gedeckelt bei
+	 * 200 URLs als Performance-Schutzgrenze) — gleicher Umfang für alle Nutzer.
 	 */
 	public function handle_run_scan() {
-		Helpers::guard_post( 'dwf_run_scan' );
+		Helpers::guard_post( 'kipphard_gdpr_webfonts_run_scan' );
 
-		$urls   = Helpers::is_pro() ? Scanner::all_urls() : Scanner::default_urls();
-		$report = ( new Scanner() )->scan( $urls );
+		$report = ( new Scanner() )->scan( Scanner::urls() );
 		update_option( Helpers::OPT_LAST_REPORT, $report );
 
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'   => DWF_SLUG,
+					'page'   => KIPPHARD_GDPR_WEBFONTS_SLUG,
 					'notice' => 'scan_done',
 				),
 				admin_url( 'admin.php' )
@@ -116,14 +119,15 @@ class Admin {
 	 * Speichert die Plugin-Einstellungen.
 	 */
 	public function handle_save_settings() {
-		Helpers::guard_post( 'dwf_save_settings' );
+		Helpers::guard_post( 'kipphard_gdpr_webfonts_save_settings' );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in Helpers::guard_post() above.
 		update_option( Helpers::OPT_SETTINGS, Helpers::sanitize_settings( $_POST ) );
 
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'   => 'dsgvo-webfonts-settings',
+					'page'   => 'kipphard-gdpr-webfonts-settings',
 					'notice' => 'saved',
 				),
 				admin_url( 'admin.php' )
@@ -145,35 +149,33 @@ class Admin {
 		}
 
 		$report = get_option( Helpers::OPT_LAST_REPORT );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display value, no state change.
 		$notice = isset( $_GET['notice'] ) ? sanitize_key( $_GET['notice'] ) : '';
-		$is_pro = Helpers::is_pro();
 		?>
-		<div class="wrap dwf-wrap">
-			<h1><?php esc_html_e( 'DSGVO Webfonts & externe Anfragen', 'dsgvo-webfonts' ); ?></h1>
+		<div class="wrap kip-admin dwf-wrap">
+			<h1><?php esc_html_e( 'GDPR Webfonts & External Requests', 'kipphard-gdpr-webfonts' ); ?><span class="kip-admin__suite">Kipphard</span></h1>
 
 			<?php if ( 'scan_done' === $notice ) : ?>
 				<div class="notice notice-success is-dismissible">
-					<p><?php esc_html_e( 'Scan abgeschlossen. Die Ergebnisse werden unten angezeigt.', 'dsgvo-webfonts' ); ?></p>
+					<p><?php esc_html_e( 'Scan complete. Results are shown below.', 'kipphard-gdpr-webfonts' ); ?></p>
 				</div>
 			<?php endif; ?>
 
 			<div class="dwf-scan-box">
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="dwf-scan-form">
-					<input type="hidden" name="action" value="dwf_run_scan">
-					<?php wp_nonce_field( 'dwf_run_scan' ); ?>
+					<input type="hidden" name="action" value="kipphard_gdpr_webfonts_run_scan">
+					<?php wp_nonce_field( 'kipphard_gdpr_webfonts_run_scan' ); ?>
 					<button type="submit" class="button button-primary dwf-scan-btn">
-						<?php esc_html_e( 'Scan starten', 'dsgvo-webfonts' ); ?>
+						<?php esc_html_e( 'Start scan', 'kipphard-gdpr-webfonts' ); ?>
 					</button>
 					<span class="dwf-scan-running" style="display:none;">
-						<?php esc_html_e( 'Scan läuft …', 'dsgvo-webfonts' ); ?>
+						<?php esc_html_e( 'Scanning …', 'kipphard-gdpr-webfonts' ); ?>
 					</span>
 					<p class="description">
-						<?php if ( $is_pro ) : ?>
-							<?php esc_html_e( 'Scannt alle veröffentlichten Seiten und Beiträge (bis zu 200 URLs).', 'dsgvo-webfonts' ); ?>
-						<?php else : ?>
-							<?php esc_html_e( 'Kostenlose Version: scannt die Startseite sowie bis zu 4 zuletzt veröffentlichte Seiten/Beiträge.', 'dsgvo-webfonts' ); ?>
-							<a href="https://products.kipphard.com/dsgvo-webfonts" target="_blank" rel="noopener noreferrer">
-								<?php esc_html_e( 'Mit Pro alle Seiten scannen →', 'dsgvo-webfonts' ); ?>
+						<?php esc_html_e( 'Scans your home page and all your published pages and posts (up to 200 URLs).', 'kipphard-gdpr-webfonts' ); ?>
+						<?php if ( ! class_exists( __NAMESPACE__ . '\\Pro' ) ) : ?>
+							<a href="https://kipphard.com/products/dsgvo-webfonts" target="_blank" rel="noopener noreferrer">
+								<?php esc_html_e( 'Get automatic scheduled scans with Pro →', 'kipphard-gdpr-webfonts' ); ?>
 							</a>
 						<?php endif; ?>
 					</p>
@@ -183,13 +185,13 @@ class Admin {
 			<?php if ( empty( $report ) ) : ?>
 				<div class="dwf-empty-state">
 					<span class="dashicons dashicons-shield dwf-empty-icon"></span>
-					<h2><?php esc_html_e( 'Noch kein Scan durchgeführt', 'dsgvo-webfonts' ); ?></h2>
+					<h2><?php esc_html_e( 'No scan performed yet', 'kipphard-gdpr-webfonts' ); ?></h2>
 					<p>
-						<?php esc_html_e( 'Klicke auf "Scan starten", um das gerenderte HTML deiner Seiten auf externe Anfragen zu prüfen. Das Plugin erkennt Dienste wie Google Fonts, Analytics, YouTube, Gravatar und weitere, die personenbezogene Daten an Dritte übertragen.', 'dsgvo-webfonts' ); ?>
+						<?php esc_html_e( 'Click "Start scan" to check the rendered HTML of your pages for external requests. The plugin detects services such as Google Fonts, Analytics, YouTube, Gravatar, and others that transmit personal data to third parties.', 'kipphard-gdpr-webfonts' ); ?>
 					</p>
 					<p class="dwf-disclaimer">
-						<strong><?php esc_html_e( 'Hinweis:', 'dsgvo-webfonts' ); ?></strong>
-						<?php esc_html_e( 'Statischer Scan des ausgelieferten HTML – per JavaScript dynamisch nachgeladene Anfragen werden ggf. nicht erkannt. Ersetzt keine Rechtsberatung.', 'dsgvo-webfonts' ); ?>
+						<strong><?php esc_html_e( 'Note:', 'kipphard-gdpr-webfonts' ); ?></strong>
+						<?php esc_html_e( 'Static scan of the delivered HTML – requests loaded dynamically via JavaScript may not be detected. Not a substitute for legal advice.', 'kipphard-gdpr-webfonts' ); ?>
 					</p>
 				</div>
 			<?php else : ?>
@@ -226,7 +228,7 @@ class Admin {
 					<?php
 					printf(
 						/* translators: %s: Risiko-Level (Hoch/Mittel/Niedrig) */
-						esc_html__( 'Gesamtrisiko: %s', 'dsgvo-webfonts' ),
+						esc_html__( 'Overall risk: %s', 'kipphard-gdpr-webfonts' ),
 						esc_html( Helpers::risk_label( $overall_risk ) )
 					);
 					?>
@@ -235,7 +237,7 @@ class Admin {
 					<?php
 					printf(
 						/* translators: %d: Anzahl erkannter Dienste */
-						esc_html__( '%d externer Dienst(e)', 'dsgvo-webfonts' ),
+						esc_html__( '%d external service(s)', 'kipphard-gdpr-webfonts' ),
 						(int) $total_services
 					);
 					?>
@@ -244,7 +246,7 @@ class Admin {
 					<?php
 					printf(
 						/* translators: %d: Gesamtanzahl externer Anfragen */
-						esc_html__( '%d externe Anfrage(n)', 'dsgvo-webfonts' ),
+						esc_html__( '%d external request(s)', 'kipphard-gdpr-webfonts' ),
 						(int) $total_requests
 					);
 					?>
@@ -254,7 +256,7 @@ class Admin {
 						<?php
 						printf(
 							/* translators: %s: Datum und Uhrzeit des Scans */
-							esc_html__( 'Gescannt am: %s', 'dsgvo-webfonts' ),
+							esc_html__( 'Scanned on: %s', 'kipphard-gdpr-webfonts' ),
 							esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $scanned_at ) )
 						);
 						?>
@@ -263,16 +265,16 @@ class Admin {
 			</div>
 
 			<p class="dwf-disclaimer">
-				<strong><?php esc_html_e( 'Hinweis:', 'dsgvo-webfonts' ); ?></strong>
-				<?php esc_html_e( 'Statischer Scan des ausgelieferten HTML – per JavaScript dynamisch nachgeladene Anfragen werden ggf. nicht erkannt. Ersetzt keine Rechtsberatung.', 'dsgvo-webfonts' ); ?>
+				<strong><?php esc_html_e( 'Note:', 'kipphard-gdpr-webfonts' ); ?></strong>
+				<?php esc_html_e( 'Static scan of the delivered HTML – requests loaded dynamically via JavaScript may not be detected. Not a substitute for legal advice.', 'kipphard-gdpr-webfonts' ); ?>
 			</p>
 
 			<?php if ( empty( $findings ) ) : ?>
 				<div class="dwf-no-findings">
-					<p><?php esc_html_e( 'Keine externen Anfragen erkannt. Bitte prüfe dennoch manuell, ob JavaScript-basierte Anfragen vorliegen.', 'dsgvo-webfonts' ); ?></p>
+					<p><?php esc_html_e( 'No external requests detected. Please still check manually for JavaScript-based requests.', 'kipphard-gdpr-webfonts' ); ?></p>
 				</div>
 			<?php else : ?>
-				<h2><?php esc_html_e( 'Erkannte externe Dienste', 'dsgvo-webfonts' ); ?></h2>
+				<h2><?php esc_html_e( 'Detected external services', 'kipphard-gdpr-webfonts' ); ?></h2>
 				<div class="dwf-finding-list">
 					<?php foreach ( $findings as $finding ) : ?>
 						<?php
@@ -296,7 +298,7 @@ class Admin {
 									<?php
 									printf(
 										/* translators: %d: Anzahl Anfragen */
-										esc_html__( '%d Anfrage(n)', 'dsgvo-webfonts' ),
+										esc_html__( '%d request(s)', 'kipphard-gdpr-webfonts' ),
 										$count
 									);
 									?>
@@ -305,13 +307,13 @@ class Admin {
 							<div class="dwf-finding-body">
 								<?php if ( '' !== $hint ) : ?>
 									<p class="dwf-finding-hint">
-										<strong><?php esc_html_e( 'Empfehlung:', 'dsgvo-webfonts' ); ?></strong>
+										<strong><?php esc_html_e( 'Recommendation:', 'kipphard-gdpr-webfonts' ); ?></strong>
 										<?php echo esc_html( $hint ); ?>
 									</p>
 								<?php endif; ?>
 								<?php if ( ! empty( $samples ) ) : ?>
 									<details class="dwf-samples-wrap">
-										<summary><?php esc_html_e( 'Beispiel-URLs anzeigen', 'dsgvo-webfonts' ); ?></summary>
+										<summary><?php esc_html_e( 'Show example URLs', 'kipphard-gdpr-webfonts' ); ?></summary>
 										<ul class="dwf-sample-list">
 											<?php foreach ( $samples as $sample_url ) : ?>
 												<li>
@@ -330,11 +332,11 @@ class Admin {
 			<?php endif; ?>
 
 			<div class="dwf-quick-actions card">
-				<h2><?php esc_html_e( 'Schnell-Maßnahmen', 'dsgvo-webfonts' ); ?></h2>
+				<h2><?php esc_html_e( 'Quick actions', 'kipphard-gdpr-webfonts' ); ?></h2>
 				<p>
-					<?php esc_html_e( 'Einige häufige Anfragen kannst du direkt über die Plugin-Einstellungen deaktivieren oder lokal ersetzen.', 'dsgvo-webfonts' ); ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=dsgvo-webfonts-settings' ) ); ?>" class="button button-secondary">
-						<?php esc_html_e( 'Zu den Einstellungen', 'dsgvo-webfonts' ); ?>
+					<?php esc_html_e( 'Some common requests can be disabled or replaced locally directly via the plugin settings.', 'kipphard-gdpr-webfonts' ); ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=kipphard-gdpr-webfonts-settings' ) ); ?>" class="button button-secondary">
+						<?php esc_html_e( 'Go to settings', 'kipphard-gdpr-webfonts' ); ?>
 					</a>
 				</p>
 			</div>
@@ -351,109 +353,109 @@ class Admin {
 			return;
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display value, no state change.
 		$notice   = isset( $_GET['notice'] ) ? sanitize_key( $_GET['notice'] ) : '';
 		$settings = Helpers::get_settings();
-		$is_pro   = Helpers::is_pro();
 		?>
-		<div class="wrap dwf-wrap">
-			<h1><?php esc_html_e( 'Einstellungen', 'dsgvo-webfonts' ); ?></h1>
+		<div class="wrap kip-admin dwf-wrap">
+			<h1><?php esc_html_e( 'Settings', 'kipphard-gdpr-webfonts' ); ?><span class="kip-admin__suite">Kipphard</span></h1>
 
 			<?php if ( 'saved' === $notice ) : ?>
 				<div class="notice notice-success is-dismissible">
-					<p><?php esc_html_e( 'Einstellungen gespeichert.', 'dsgvo-webfonts' ); ?></p>
+					<p><?php esc_html_e( 'Settings saved.', 'kipphard-gdpr-webfonts' ); ?></p>
 				</div>
 			<?php endif; ?>
 
 			<div class="dwf-settings-info card">
-				<h2><?php esc_html_e( 'Kostenlose Version', 'dsgvo-webfonts' ); ?></h2>
+				<h2><?php esc_html_e( 'Free version', 'kipphard-gdpr-webfonts' ); ?></h2>
 				<p>
-					<?php esc_html_e( 'Die kostenlose Version scannt die Startseite sowie bis zu 4 zuletzt veröffentlichte Seiten/Beiträge und bietet grundlegende Schnell-Maßnahmen für häufige DSGVO-Probleme.', 'dsgvo-webfonts' ); ?>
+					<?php esc_html_e( 'The free version scans your entire site (home page plus all published pages and posts, up to 200 URLs) and provides basic quick actions for common GDPR issues.', 'kipphard-gdpr-webfonts' ); ?>
 				</p>
 			</div>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="dwf_save_settings">
-				<?php wp_nonce_field( 'dwf_save_settings' ); ?>
+				<input type="hidden" name="action" value="kipphard_gdpr_webfonts_save_settings">
+				<?php wp_nonce_field( 'kipphard_gdpr_webfonts_save_settings' ); ?>
 
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row">
-							<?php esc_html_e( 'Google Fonts entfernen', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Remove Google Fonts', 'kipphard-gdpr-webfonts' ); ?>
 						</th>
 						<td>
 							<label>
 								<input type="checkbox" name="remove_google_fonts" value="1"
 									<?php checked( $settings['remove_google_fonts'] ); ?>>
-								<?php esc_html_e( 'Google Fonts entfernen (extern → keine Anfrage an Google)', 'dsgvo-webfonts' ); ?>
+								<?php esc_html_e( 'Remove Google Fonts (external → no request to Google)', 'kipphard-gdpr-webfonts' ); ?>
 							</label>
 							<p class="description">
-								<?php esc_html_e( 'Entfernt alle externen Google-Fonts-Anfragen aus dem HTML (<link>-Tags, @import). Stelle sicher, dass du die Schriften lokal hostest oder andere Schriften verwendest.', 'dsgvo-webfonts' ); ?>
+								<?php esc_html_e( 'Removes all external Google Fonts requests from the HTML (<link> tags, @import). Make sure you host the fonts locally or use alternative fonts.', 'kipphard-gdpr-webfonts' ); ?>
 							</p>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<?php esc_html_e( 'WordPress-Emojis deaktivieren', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Disable WordPress emojis', 'kipphard-gdpr-webfonts' ); ?>
 						</th>
 						<td>
 							<label>
 								<input type="checkbox" name="disable_emojis" value="1"
 									<?php checked( $settings['disable_emojis'] ); ?>>
-								<?php esc_html_e( 'WordPress-Emojis deaktivieren (entfernt s.w.org-Anfrage)', 'dsgvo-webfonts' ); ?>
+								<?php esc_html_e( 'Disable WordPress emojis (removes s.w.org request)', 'kipphard-gdpr-webfonts' ); ?>
 							</label>
 							<p class="description">
-								<?php esc_html_e( 'WordPress lädt standardmäßig Emoji-Skripte von s.w.org. Diese Option deaktiviert dieses Verhalten vollständig.', 'dsgvo-webfonts' ); ?>
+								<?php esc_html_e( 'WordPress loads emoji scripts from s.w.org by default. This option disables that behavior entirely.', 'kipphard-gdpr-webfonts' ); ?>
 							</p>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<?php esc_html_e( 'Gravatar lokal ersetzen', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Replace Gravatar locally', 'kipphard-gdpr-webfonts' ); ?>
 						</th>
 						<td>
 							<label>
 								<input type="checkbox" name="disable_gravatar" value="1"
 									<?php checked( $settings['disable_gravatar'] ); ?>>
-								<?php esc_html_e( 'Gravatar lokal ersetzen (keine Anfrage an gravatar.com)', 'dsgvo-webfonts' ); ?>
+								<?php esc_html_e( 'Replace Gravatar locally (no request to gravatar.com)', 'kipphard-gdpr-webfonts' ); ?>
 							</label>
 							<p class="description">
-								<?php esc_html_e( 'Ersetzt alle Gravatar-Anfragen durch einen lokalen SVG-Platzhalter-Avatar. Kein externer Request an gravatar.com.', 'dsgvo-webfonts' ); ?>
+								<?php esc_html_e( 'Replaces all Gravatar requests with a local SVG placeholder avatar. No external request to gravatar.com.', 'kipphard-gdpr-webfonts' ); ?>
 							</p>
 						</td>
 					</tr>
 				</table>
 
-				<?php submit_button( __( 'Einstellungen speichern', 'dsgvo-webfonts' ) ); ?>
+				<?php submit_button( __( 'Save settings', 'kipphard-gdpr-webfonts' ) ); ?>
 			</form>
 
-			<?php if ( ! $is_pro ) : ?>
+			<?php if ( ! class_exists( __NAMESPACE__ . '\\Pro' ) ) : ?>
 				<div class="dwf-pro-teaser card">
-					<h2><?php esc_html_e( 'DSGVO Webfonts Pro', 'dsgvo-webfonts' ); ?></h2>
+					<h2><?php esc_html_e( 'Kipphard GDPR Web Fonts Pro', 'kipphard-gdpr-webfonts' ); ?></h2>
 					<ul class="dwf-pro-features">
 						<li>
 							<span class="dashicons dashicons-media-text"></span>
-							<?php esc_html_e( 'Google Fonts automatisch lokal hosten (Schriften bleiben erhalten)', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Automatically host Google Fonts locally (fonts are preserved)', 'kipphard-gdpr-webfonts' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-video-alt3"></span>
-							<?php esc_html_e( 'Externe Einbettungen lokalisieren: YouTube (nocookie), Google Maps & Vimeo als Klick-zum-Laden-Platzhalter', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Localize external embeds: YouTube (nocookie), Google Maps & Vimeo as click-to-load placeholder', 'kipphard-gdpr-webfonts' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-clock"></span>
-							<?php esc_html_e( 'Geplanter automatischer Re-Scan + E-Mail-Bericht', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Scheduled automatic re-scan + email report', 'kipphard-gdpr-webfonts' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-networking"></span>
-							<?php esc_html_e( 'Multisite-Unterstützung', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'Multisite support', 'kipphard-gdpr-webfonts' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-pdf"></span>
-							<?php esc_html_e( 'PDF-Konformitätsbericht', 'dsgvo-webfonts' ); ?>
+							<?php esc_html_e( 'PDF compliance report', 'kipphard-gdpr-webfonts' ); ?>
 						</li>
 					</ul>
 					<p>
-						<a href="https://products.kipphard.com/dsgvo-webfonts" target="_blank" rel="noopener noreferrer" class="button button-secondary">
-							<?php esc_html_e( 'Jetzt upgraden', 'dsgvo-webfonts' ); ?>
+						<a href="https://kipphard.com/products/dsgvo-webfonts" target="_blank" rel="noopener noreferrer" class="button button-secondary">
+							<?php esc_html_e( 'Upgrade now', 'kipphard-gdpr-webfonts' ); ?>
 						</a>
 					</p>
 				</div>

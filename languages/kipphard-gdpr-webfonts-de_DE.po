@@ -1,0 +1,413 @@
+# German (Germany) translation for DSGVO Webfonts.
+# Copyright (C) 2026 André Kipphard
+# This file is distributed under the same license as the DSGVO Webfonts package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DSGVO Webfonts 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-26 00:00+0200\n"
+"PO-Revision-Date: 2026-06-26 00:00+0200\n"
+"Last-Translator: André Kipphard <akipphard@yahoo.de>\n"
+"Language-Team: German (Germany)\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"Project-Id-Version: DSGVO Webfonts 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-25 22:15+0200\n"
+"PO-Revision-Date: 2026-06-25 22:15+0200\n"
+"Last-Translator: André Kipphard <akipphard@yahoo.de>\n"
+"Language-Team: English (US)\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr ""
+
+#: includes/class-admin.php:32 includes/class-admin.php:33
+msgid "GDPR Webfonts"
+msgstr "DSGVO Webfonts"
+
+#: includes/class-admin.php:43 includes/class-admin.php:44
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: includes/class-admin.php:52 includes/class-admin.php:53
+#: includes/class-admin.php:359
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-admin.php:152
+msgid "GDPR Webfonts & External Requests"
+msgstr "DSGVO Webfonts & externe Anfragen"
+
+#: includes/class-admin.php:156
+msgid "Scan complete. Results are shown below."
+msgstr "Scan abgeschlossen. Die Ergebnisse werden unten angezeigt."
+
+#: includes/class-admin.php:165
+msgid "Start scan"
+msgstr "Scan starten"
+
+#: includes/class-admin.php:168
+msgid "Scanning …"
+msgstr "Scan läuft …"
+
+#: includes/class-admin.php:172
+msgid "Scans all published pages and posts (up to 200 URLs)."
+msgstr "Scannt alle veröffentlichten Seiten und Beiträge (bis zu 200 URLs)."
+
+#: includes/class-admin.php:174
+msgid "Free version: scans the homepage and up to 4 most recently published pages/posts."
+msgstr "Kostenlose Version: scannt die Startseite sowie bis zu 4 zuletzt veröffentlichte Seiten/Beiträge."
+
+#: includes/class-admin.php:176
+msgid "Scan all pages with Pro →"
+msgstr "Mit Pro alle Seiten scannen →"
+
+#: includes/class-admin.php:186
+msgid "No scan performed yet"
+msgstr "Noch kein Scan durchgeführt"
+
+#: includes/class-admin.php:188
+msgid "Click \"Start scan\" to check the rendered HTML of your pages for external requests. The plugin detects services such as Google Fonts, Analytics, YouTube, Gravatar, and others that transmit personal data to third parties."
+msgstr "Klicke auf \"Scan starten\", um das gerenderte HTML deiner Seiten auf externe Anfragen zu prüfen. Das Plugin erkennt Dienste wie Google Fonts, Analytics, YouTube, Gravatar und weitere, die personenbezogene Daten an Dritte übertragen."
+
+#: includes/class-admin.php:191 includes/class-admin.php:266
+msgid "Note:"
+msgstr "Hinweis:"
+
+#: includes/class-admin.php:192 includes/class-admin.php:267
+msgid "Static scan of the delivered HTML – requests loaded dynamically via JavaScript may not be detected. Not a substitute for legal advice."
+msgstr "Statischer Scan des ausgelieferten HTML – per JavaScript dynamisch nachgeladene Anfragen werden ggf. nicht erkannt. Ersetzt keine Rechtsberatung."
+
+#: includes/class-admin.php:229
+#, php-format
+msgid "Overall risk: %s"
+msgstr "Gesamtrisiko: %s"
+
+#: includes/class-admin.php:238
+#, php-format
+msgid "%d external service(s)"
+msgstr "%d externer Dienst(e)"
+
+#: includes/class-admin.php:247
+#, php-format
+msgid "%d external request(s)"
+msgstr "%d externe Anfrage(n)"
+
+#: includes/class-admin.php:257
+#, php-format
+msgid "Scanned on: %s"
+msgstr "Gescannt am: %s"
+
+#: includes/class-admin.php:272
+msgid "No external requests detected. Please still check manually for JavaScript-based requests."
+msgstr "Keine externen Anfragen erkannt. Bitte prüfe dennoch manuell, ob JavaScript-basierte Anfragen vorliegen."
+
+#: includes/class-admin.php:275
+msgid "Detected external services"
+msgstr "Erkannte externe Dienste"
+
+#: includes/class-admin.php:299
+#, php-format
+msgid "%d request(s)"
+msgstr "%d Anfrage(n)"
+
+#: includes/class-admin.php:308
+msgid "Recommendation:"
+msgstr "Empfehlung:"
+
+#: includes/class-admin.php:314
+msgid "Show example URLs"
+msgstr "Beispiel-URLs anzeigen"
+
+#: includes/class-admin.php:333
+msgid "Quick actions"
+msgstr "Schnell-Maßnahmen"
+
+#: includes/class-admin.php:335
+msgid "Some common requests can be disabled or replaced locally directly via the plugin settings."
+msgstr "Einige häufige Anfragen kannst du direkt über die Plugin-Einstellungen deaktivieren oder lokal ersetzen."
+
+#: includes/class-admin.php:337
+msgid "Go to settings"
+msgstr "Zu den Einstellungen"
+
+#: includes/class-admin.php:363
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: includes/class-admin.php:368
+msgid "Free version"
+msgstr "Kostenlose Version"
+
+#: includes/class-admin.php:370
+msgid "The free version scans the homepage and up to 4 most recently published pages/posts and provides basic quick actions for common GDPR issues."
+msgstr "Die kostenlose Version scannt die Startseite sowie bis zu 4 zuletzt veröffentlichte Seiten/Beiträge und bietet grundlegende Schnell-Maßnahmen für häufige DSGVO-Probleme."
+
+#: includes/class-admin.php:381
+msgid "Remove Google Fonts"
+msgstr "Google Fonts entfernen"
+
+#: includes/class-admin.php:387
+msgid "Remove Google Fonts (external → no request to Google)"
+msgstr "Google Fonts entfernen (extern → keine Anfrage an Google)"
+
+#: includes/class-admin.php:390
+msgid "Removes all external Google Fonts requests from the HTML (<link> tags, @import). Make sure you host the fonts locally or use alternative fonts."
+msgstr "Entfernt alle externen Google-Fonts-Anfragen aus dem HTML (<link>-Tags, @import). Stelle sicher, dass du die Schriften lokal hostest oder andere Schriften verwendest."
+
+#: includes/class-admin.php:396
+msgid "Disable WordPress emojis"
+msgstr "WordPress-Emojis deaktivieren"
+
+#: includes/class-admin.php:402
+msgid "Disable WordPress emojis (removes s.w.org request)"
+msgstr "WordPress-Emojis deaktivieren (entfernt s.w.org-Anfrage)"
+
+#: includes/class-admin.php:405
+msgid "WordPress loads emoji scripts from s.w.org by default. This option disables that behavior entirely."
+msgstr "WordPress lädt standardmäßig Emoji-Skripte von s.w.org. Diese Option deaktiviert dieses Verhalten vollständig."
+
+#: includes/class-admin.php:411
+msgid "Replace Gravatar locally"
+msgstr "Gravatar lokal ersetzen"
+
+#: includes/class-admin.php:417
+msgid "Replace Gravatar locally (no request to gravatar.com)"
+msgstr "Gravatar lokal ersetzen (keine Anfrage an gravatar.com)"
+
+#: includes/class-admin.php:420
+msgid "Replaces all Gravatar requests with a local SVG placeholder avatar. No external request to gravatar.com."
+msgstr "Ersetzt alle Gravatar-Anfragen durch einen lokalen SVG-Platzhalter-Avatar. Kein externer Request an gravatar.com."
+
+#: includes/class-admin.php:426
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: includes/class-admin.php:431
+msgid "GDPR Webfonts Pro"
+msgstr "DSGVO Webfonts Pro"
+
+#: includes/class-admin.php:435
+msgid "Automatically host Google Fonts locally (fonts are preserved)"
+msgstr "Google Fonts automatisch lokal hosten (Schriften bleiben erhalten)"
+
+#: includes/class-admin.php:439
+msgid "Localize external embeds: YouTube (nocookie), Google Maps & Vimeo as click-to-load placeholder"
+msgstr "Externe Einbettungen lokalisieren: YouTube (nocookie), Google Maps & Vimeo als Klick-zum-Laden-Platzhalter"
+
+#: includes/class-admin.php:443
+msgid "Scheduled automatic re-scan + email report"
+msgstr "Geplanter automatischer Re-Scan + E-Mail-Bericht"
+
+#: includes/class-admin.php:447
+msgid "Multisite support"
+msgstr "Multisite-Unterstützung"
+
+#: includes/class-admin.php:451
+msgid "PDF compliance report"
+msgstr "PDF-Konformitätsbericht"
+
+#: includes/class-admin.php:456
+msgid "Upgrade now"
+msgstr "Jetzt upgraden"
+
+#: includes/class-helpers.php:46
+msgid "You do not have permission to do this."
+msgstr "Keine Berechtigung."
+
+#: includes/class-helpers.php:104
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+#: includes/class-helpers.php:108
+msgid "Host fonts locally or remove them. (LG München I, Az. 3 O 17493/20)"
+msgstr "Schriften lokal hosten oder entfernen. (LG München I, Az. 3 O 17493/20)"
+
+#: includes/class-helpers.php:111
+msgid "Google Analytics / GA4"
+msgstr "Google Analytics / GA4"
+
+#: includes/class-helpers.php:115
+msgid "Load only after consent or use a cookie-free alternative (e.g. Matomo, Plausible)"
+msgstr "Erst nach Einwilligung laden oder cookielose Alternative (z. B. Matomo, Plausible)"
+
+#: includes/class-helpers.php:118
+msgid "Google Tag Manager"
+msgstr "Google Tag Manager"
+
+#: includes/class-helpers.php:122 includes/class-helpers.php:129
+#: includes/class-helpers.php:171 includes/class-helpers.php:178
+msgid "Load only after consent"
+msgstr "Erst nach Einwilligung laden"
+
+#: includes/class-helpers.php:125
+msgid "Google Ads / DoubleClick"
+msgstr "Google Ads / DoubleClick"
+
+#: includes/class-helpers.php:132
+msgid "YouTube"
+msgstr "YouTube"
+
+#: includes/class-helpers.php:136
+msgid "Use youtube-nocookie.com or a click-to-load placeholder"
+msgstr "youtube-nocookie.com nutzen oder Klick-zum-Laden-Platzhalter"
+
+#: includes/class-helpers.php:139
+msgid "Vimeo"
+msgstr "Vimeo"
+
+#: includes/class-helpers.php:143
+msgid "Set dnt=1 or use a placeholder"
+msgstr "dnt=1 setzen oder Platzhalter"
+
+#: includes/class-helpers.php:146
+msgid "Google Maps"
+msgstr "Google Maps"
+
+#: includes/class-helpers.php:150
+msgid "Static map or placeholder with consent"
+msgstr "Statische Karte oder Platzhalter mit Einwilligung"
+
+#: includes/class-helpers.php:153
+msgid "Gravatar"
+msgstr "Gravatar"
+
+#: includes/class-helpers.php:157
+msgid "Use local default avatars"
+msgstr "Lokale Standard-Avatare verwenden"
+
+#: includes/class-helpers.php:160
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+#: includes/class-helpers.php:164
+msgid "hCaptcha / Friendly Captcha or load only after consent"
+msgstr "hCaptcha / Friendly Captcha oder erst nach Einwilligung"
+
+#: includes/class-helpers.php:167
+msgid "Facebook / Meta Pixel"
+msgstr "Facebook / Meta Pixel"
+
+#: includes/class-helpers.php:174
+msgid "Hotjar"
+msgstr "Hotjar"
+
+#: includes/class-helpers.php:181
+msgid "Font Awesome (Icon CDN)"
+msgstr "Font Awesome (Icon-CDN)"
+
+#: includes/class-helpers.php:185
+msgid "Host icons locally"
+msgstr "Icons lokal hosten"
+
+#: includes/class-helpers.php:188
+msgid "JavaScript CDN (jQuery, cdnjs, jsDelivr, unpkg)"
+msgstr "JavaScript-CDN (jQuery, cdnjs, jsDelivr, unpkg)"
+
+#: includes/class-helpers.php:192
+msgid "Serve libraries locally"
+msgstr "Bibliotheken lokal ausliefern"
+
+#: includes/class-helpers.php:195
+msgid "WordPress Emojis (s.w.org)"
+msgstr "WordPress-Emojis (s.w.org)"
+
+#: includes/class-helpers.php:199
+msgid "Disable WordPress emoji script"
+msgstr "WordPress-Emoji-Skript deaktivieren"
+
+#: includes/class-helpers.php:246
+msgid "High"
+msgstr "Hoch"
+
+#: includes/class-helpers.php:247
+msgid "Medium"
+msgstr "Mittel"
+
+#: includes/class-helpers.php:248
+msgid "Low"
+msgstr "Niedrig"
+
+#: includes/class-helpers.php:261
+msgid "Fonts"
+msgstr "Schriften"
+
+#: includes/class-helpers.php:262
+msgid "Analytics / Tracking"
+msgstr "Analyse / Tracking"
+
+#: includes/class-helpers.php:263
+msgid "Embed"
+msgstr "Einbettung"
+
+#: includes/class-helpers.php:264
+msgid "Maps"
+msgstr "Karten"
+
+#: includes/class-helpers.php:265
+msgid "Avatar"
+msgstr "Avatar"
+
+#: includes/class-helpers.php:266
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+#: includes/class-helpers.php:267
+msgid "Social Media"
+msgstr "Social Media"
+
+#: includes/class-helpers.php:268
+msgid "CDN / Scripts"
+msgstr "CDN / Skripte"
+
+#: includes/class-helpers.php:269
+msgid "Other"
+msgstr "Sonstiges"
+
+#: includes/class-pro.php:104
+#, php-format
+msgid "[%s] GDPR Webfonts scan complete"
+msgstr "[%s] DSGVO-Webfonts-Scan abgeschlossen"
+
+#: includes/class-pro.php:108
+#, php-format
+msgid "Automatic GDPR scan for %s complete."
+msgstr "Automatischer DSGVO-Scan für %s abgeschlossen."
+
+#: includes/class-pro.php:113
+#, php-format
+msgid "Pages scanned: %d"
+msgstr "Gescannte Seiten: %d"
+
+#: includes/class-pro.php:118
+#, php-format
+msgid "Detected external services: %d"
+msgstr "Erkannte externe Dienste: %d"
+
+#: includes/class-pro.php:123
+#, php-format
+msgid "Total external requests: %d"
+msgstr "Externe Anfragen gesamt: %d"
+
+#: includes/class-pro.php:128
+#, php-format
+msgid "Of which high risk: %d"
+msgstr "Davon hohes Risiko: %d"
+
+#: includes/class-pro.php:133
+#, php-format
+msgid "Full report: %s"
+msgstr "Vollständiger Bericht: %s"
+
+#: includes/class-scanner.php:75
+msgid "Check external request and – if personal data is being transmitted – embed locally or remove."
+msgstr "Externe Anfrage prüfen und – falls personenbezogene Daten übertragen werden – lokal einbinden oder entfernen."
