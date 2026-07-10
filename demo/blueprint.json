@@ -8,12 +8,13 @@
   "features": {
     "networking": true
   },
+  "login": true,
   "steps": [
     {
       "step": "installPlugin",
       "pluginData": {
-        "resource": "url",
-        "url": "https://github.com/kipphard/kipphard-gdpr-webfonts/releases/download/v0.4.0/kipphard-gdpr-webfonts-0.4.0.zip"
+        "resource": "wordpress.org/plugins",
+        "slug": "kipphard-gdpr-webfonts"
       },
       "options": {
         "activate": true
